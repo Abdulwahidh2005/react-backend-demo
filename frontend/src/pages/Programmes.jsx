@@ -2,6 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ClipboardCheck, Microscope, Play, Rocket, Scale, Search, ShoppingCart, Users } from 'lucide-react';
+import BlurText from '../components/BlurText';
+import LightRays from '../components/LightRays';
+import LogoLoop from '../components/LogoLoop';
+import Particles from '../components/Particles';
 import ProgrammeCard from '../components/programmes/ProgrammeCard';
 import ShinyText from '../components/FooterCom/ShinyText';
 import { fetchProgrammes } from '../api/programmesApi';
@@ -45,6 +49,22 @@ const STUDENT_VOICES_PLACEHOLDERS = [
   { id: 'sv4', name: 'Student name', building: 'What they are building (placeholder)', videoUrl: '' },
   { id: 'sv5', name: 'Student name', building: 'What they are building (placeholder)', videoUrl: '' },
   { id: 'sv6', name: 'Student name', building: 'What they are building (placeholder)', videoUrl: '' },
+];
+
+const HERO_TITLE =
+  'The fellowship for students who know that knowledge alone doesn’t build ventures — and want to leave with a product, a patent, and a registered startup to prove it.';
+const HERO_SUBTITLE =
+  'A 12-month venture-building fellowship at KCT, Coimbatore. Real problems. Real communities. Real outputs.';
+
+const PROGRAMME_LOOP_ITEMS = [
+  'Field Immersion',
+  'Problem Validation',
+  'Research Sprint',
+  'Prototype Build',
+  'IP Strategy',
+  'Market Testing',
+  'Startup Formation',
+  'Venture Readiness',
 ];
 
 function problemLineClass(kind, lineKey) {
@@ -148,28 +168,62 @@ export const Programmes = () => {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#F4F6F8] text-[#0F172A]">
-      {/* HERO (landing-style) */}
-      <section className="relative overflow-hidden bg-[#0F2A44] text-white">
-        {/* Blueprint-style grid: fine cells + slightly stronger major lines */}
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{
-            backgroundImage: [
-              'linear-gradient(to right, rgba(168, 198, 224, 0.11) 1px, transparent 1px)',
-              'linear-gradient(to bottom, rgba(168, 198, 224, 0.11) 1px, transparent 1px)',
-              'linear-gradient(to right, rgba(200, 220, 240, 0.16) 1px, transparent 1px)',
-              'linear-gradient(to bottom, rgba(200, 220, 240, 0.16) 1px, transparent 1px)',
-            ].join(', '),
-            backgroundSize: '36px 36px, 36px 36px, 144px 144px, 144px 144px',
-          }}
-          aria-hidden
+    <main className="relative min-h-screen overflow-x-hidden bg-[#F4F6F8] text-[#0F172A]">
+      <div className="pointer-events-none fixed inset-0 z-[2] opacity-80 mix-blend-screen" aria-hidden>
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#ffffff"
+          raysSpeed={0.9}
+          lightSpread={1.15}
+          rayLength={2.2}
+          pulsating
+          fadeDistance={1.25}
+          saturation={1}
+          followMouse={!reduceMotion}
+          mouseInfluence={0.38}
+          noiseAmount={0.06}
+          distortion={0.07}
         />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/15 via-transparent to-black/45" aria-hidden />
-
-        <div className="relative px-6 pb-12 pt-32 sm:pt-36 md:pt-40 [perspective:1500px]">
+      </div>
+      {/* HERO */}
+      <section className="relative min-h-screen overflow-hidden bg-[#100f17] text-white">
+        <div className="absolute inset-0" aria-hidden>
+          <Particles
+            particleColors={['#ffffff']}
+            particleCount={reduceMotion ? 900 : 1900}
+            particleSpread={14}
+            speed={reduceMotion ? 0.03 : 0.1}
+            particleBaseSize={120}
+            moveParticlesOnHover={!reduceMotion}
+            particleHoverFactor={2.4}
+            alphaParticles={false}
+            sizeRandomness={1}
+            cameraDistance={22}
+            disableRotation={reduceMotion}
+            pixelRatio={1}
+            className="pointer-events-auto"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%]" aria-hidden>
+          <Particles
+            particleColors={['#ffffff']}
+            particleCount={reduceMotion ? 500 : 1200}
+            particleSpread={18}
+            speed={reduceMotion ? 0.025 : 0.08}
+            particleBaseSize={105}
+            moveParticlesOnHover={!reduceMotion}
+            particleHoverFactor={1.4}
+            alphaParticles={false}
+            sizeRandomness={1}
+            cameraDistance={24}
+            disableRotation={reduceMotion}
+            pixelRatio={1}
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,23,42,0)_0%,rgba(16,15,23,0.1)_42%,rgba(16,15,23,0.38)_100%)]" aria-hidden />
+        <div className="relative z-[3] flex min-h-screen items-center px-6 py-24 text-center sm:py-28 [perspective:1500px]">
           <motion.div
-            className="mx-auto max-w-6xl"
+            className="mx-auto max-w-5xl"
             initial={
               reduceMotion
                 ? { opacity: 0, y: 14 }
@@ -185,33 +239,48 @@ export const Programmes = () => {
               backfaceVisibility: 'hidden',
             }}
           >
-            <div className="flex flex-col gap-3 sm:gap-4">
-              <p className="text-[11px] tracking-[0.25em] uppercase text-white/70 sm:text-xs">REACT Programmes</p>
-
-              <h1 className="max-w-4xl font-serif text-[1.65rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-4xl md:text-[2.35rem] md:leading-[1.15] lg:max-w-5xl">
-                The fellowship for students who know that knowledge alone doesn’t build ventures — and want to leave
-                with a product, a patent, and a registered startup to prove it.
-              </h1>
-
-              <p className="max-w-3xl pt-1 text-base leading-relaxed text-white/80 sm:text-lg">
-                A 12-month venture-building fellowship at KCT, Coimbatore. Real problems. Real communities. Real outputs.
+            <div className="flex flex-col items-center gap-4">
+              <p className="rounded-full border border-white/10 bg-white/[0.06] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/70 backdrop-blur-sm sm:text-xs">
+                REACT Programmes
               </p>
 
-              <div className="flex flex-col gap-3 pt-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <h1 className="max-w-4xl font-serif text-[1.55rem] font-semibold leading-[1.12] tracking-tight text-white sm:text-3xl md:text-4xl lg:text-[3rem]">
+                <BlurText
+                  text={HERO_TITLE}
+                  delay={65}
+                  animateBy="words"
+                  direction="top"
+                  threshold={0.2}
+                  stepDuration={0.42}
+                  className="justify-center"
+                />
+              </h1>
+
+              <BlurText
+                text={HERO_SUBTITLE}
+                delay={35}
+                animateBy="words"
+                direction="bottom"
+                threshold={0.2}
+                stepDuration={0.36}
+                className="max-w-2xl justify-center pt-1 text-xs leading-relaxed text-white/72 sm:text-sm"
+              />
+
+              <div className="flex flex-col gap-3 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
                 <Link
                   to="/apply"
-                  className="inline-flex items-center justify-center rounded-full bg-[#FF6B5C] px-7 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#ff5a49] sm:text-base"
+                  className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-3 text-center text-sm font-semibold text-[#100f17] transition-colors hover:bg-slate-100 sm:text-base"
                 >
                   Apply Now
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex items-center justify-center rounded-full border border-white/35 bg-white/5 px-7 py-3 text-center text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:text-base"
+                  className="inline-flex items-center justify-center rounded-xl border border-white/12 bg-white/[0.06] px-7 py-3 text-center text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/10 sm:text-base"
                 >
                   Book a Call First
                 </Link>
               </div>
-              <p className="max-w-2xl pt-4 text-sm leading-relaxed text-white/65 sm:text-[0.9375rem]">
+              <p className="max-w-2xl pt-3 text-sm leading-relaxed text-white/52 sm:text-[0.9375rem]">
                 Admission process varies by programme. We will walk you through everything personally.
               </p>
             </div>
