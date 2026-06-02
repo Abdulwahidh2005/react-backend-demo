@@ -52,6 +52,7 @@ import { InterestForm } from './components/WorkCom/InterestForm';
 
 // ================= Project Specific =================
 import { KhyoraMain } from './components/projectCom/khyoraCom/KhyoraMain';
+import { BiopodMain } from './components/projectCom/biopodCom/BiopodMain';
 import WorkplaceLogin from './pages/WorkplaceLogin';
 import WorkplaceRegister from './pages/WorkplaceRegister';
 import WorkplaceUserDashboard from './pages/WorkplaceUserDashboard';
@@ -96,14 +97,15 @@ function FellowshipFormLegacyRedirect() {
 function AppContent() {
   const location = useLocation();
   const isKhyoraPage = location.pathname === '/khyora';
+  const isBiopodPage = location.pathname.startsWith('/projects/biopod');
   const isWorkplace = location.pathname.startsWith('/workplace');
 
   return (
     <>
       <ScrollToTop />
 
-      {/* Hide Navbar on Khyora and workplace (includes admin sidebar) */}
-      {!isKhyoraPage && !isWorkplace && <Navbar />}
+      {/* Hide Navbar on standalone project and workplace pages (includes admin sidebar) */}
+      {!isKhyoraPage && !isBiopodPage && !isWorkplace && <Navbar />}
 
       <Routes>
 
@@ -220,14 +222,15 @@ function AppContent() {
 
         {/* ================= Standalone Project Route ================= */}
         <Route path="/khyora" element={<KhyoraMain />} />
+        <Route path="/projects/biopod/*" element={<BiopodMain />} />
 
         {/* ================= Fallback ================= */}
         <Route path="*" element={<Error404 />} />
 
       </Routes>
 
-      {/* Hide Footer on Khyora and workplace */}
-      {!isKhyoraPage && !isWorkplace && <Footer />}
+      {/* Hide Footer on standalone project and workplace pages */}
+      {!isKhyoraPage && !isBiopodPage && !isWorkplace && <Footer />}
     </>
   );
 }
